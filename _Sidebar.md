@@ -11,3 +11,6 @@
       * [FirePHPLogger](./Class-FirePHPLogger)
       * [XLogger](./Class-XLogger)
       * [XMLLogger](./Class-XMLLogger)
+    * \Psr\Log
+      * [NullLogger](./Class-NullLogger)
+      * [LoggerInterface](./Interface-LoggerInterface)
