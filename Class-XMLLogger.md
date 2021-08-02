@@ -1,0 +1,353 @@
+<a name="xmllogger"></a>
+Full name:     **\SKien\XLogger\XMLLogger**    
+Parent class:    **[\SKien\XLogger\XLogger](./Class-XLogger)**  
+
+---
+
+**PSR-3 compliant logger for Output to XML file.**
+
+This class creates XML file that can be transformed with given xsl into HTML
+#### Structure of the XML-File
+```xml
+     <log>
+         <item>
+             <timestamp>2020-07-21 18:22:58</timestamp>
+             <user>SKien</user>
+             <caller>/packages/XLogger/XLogTest.php (62)</caller>
+             <level>ERROR</level>
+             <message>bad conditions :-(</message>
+         </item>
+         <item>
+             ...
+         </item>
+     </log>
+```
+
+#### History
+- *2020-07-15*   initial version
+
+
+
+
+
+
+## Overview
+| Method | Description |
+|:---  |:---         |
+| [__construct](#__construct) |Create instance of the logger|
+| [addChildToDoc](#addchildtodoc) |create new DOMNode and append it to given parent|
+| [getFilename](#getfilename) |Get current filename (may be some placeholders are supplemented).|
+| [getFullpath](#getfullpath) |Get full path of the logfile.|
+| [log](#log) |Logs with an arbitrary level.|
+| [logLevel](#loglevel) |Check, if item for requested level should be logged.|
+| [reset](#reset) |we just create new XML document|
+| [setFilename](#setfilename) |Set the filename for the logfile.|
+| [setFullpath](#setfullpath) |Set the path and filename for the logfile.|
+| [setLogLevel](#setloglevel) |Set the level from witch items should be logged.|
+| [setOptions](#setoptions) |Set Options for logging.|
+| [setPath](#setpath) |Set the path for the logfile.|
+| [setUser](#setuser) |Set the username.|
+| [setXSLFile](#setxslfile) |Set XSL file to transform the log to HTML|
+
+## Methods
+
+### __construct
+Create instance of the logger
+
+```php
+public XMLLogger::__construct(string $level = LogLevel::DEBUG)
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `level` | **string** |  |
+
+
+[[go to top]](#xmllogger)
+
+---
+### addChildToDoc
+create new DOMNode and append it to given parent
+
+```php
+public XMLLogger::addChildToDoc(string $strName, string $strValue = '', \DOMElement $oParent = null) : \DOMElement
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strName` | **string** |  |
+| `strValue` | **string** |  |
+| `oParent` | **\DOMElement** |  |
+
+**Return Type:** *\DOMElement*
+
+
+
+[[go to top]](#xmllogger)
+
+---
+### log
+Logs with an arbitrary level.
+
+```php
+public XMLLogger::log(string $level, mixed $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `level` | **string** |  |
+| `message` | **mixed** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xmllogger)
+
+---
+### reset
+we just create new XML document
+
+```php
+public XMLLogger::reset() : void
+
+```
+
+
+
+
+[[go to top]](#xmllogger)
+
+---
+### setXSLFile
+Set XSL file to transform the log to HTML
+
+```php
+public XMLLogger::setXSLFile(string $strXSLFilen) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strXSLFilen` | **string** |  |
+
+
+[[go to top]](#xmllogger)
+
+---
+
+
+## Inherited methods
+
+### getFilename
+Get current filename (may be some placeholders are supplemented).
+
+```php
+public XLogger::getFilename() : string
+
+```
+
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#xmllogger)
+
+---
+### getFullpath
+Get full path of the logfile.
+
+```php
+public XLogger::getFullpath() : string
+
+```
+
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#xmllogger)
+
+---
+### logLevel
+Check, if item for requested level should be logged.
+
+```php
+public XLogger::logLevel(string $level) : bool
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `level` | **string** |  |
+
+**Return Type:** *bool*
+
+
+
+[[go to top]](#xmllogger)
+
+---
+### reset
+to be implemented in extending classes
+
+```php
+public XLogger::reset() : void
+
+```
+
+
+
+
+[[go to top]](#xmllogger)
+
+---
+### setFilename
+Set the filename for the logfile.
+
+```php
+public XLogger::setFilename(string $strFilename) : void
+
+```
+Some placeholders can be used for date/month/year/week.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strFilename` | **string** |  |
+
+
+**See Also:**
+- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+
+[[go to top]](#xmllogger)
+
+---
+### setFullpath
+Set the path and filename for the logfile.
+
+```php
+public XLogger::setFullpath(string $strFullpath) : void
+
+```
+Some placeholders can be used for date/month/year/week.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strFullpath` | **string** |  |
+
+
+**See Also:**
+- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+
+[[go to top]](#xmllogger)
+
+---
+### setLogLevel
+Set the level from witch items should be logged.
+
+```php
+public XLogger::setLogLevel(string $strLogLevel) : void
+
+```
+All entries with a lower level than the specified are ignored.
+The relevance of the defined PSR-3 level from hight to low are:
+EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFO, DEBUG
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strLogLevel` | **string** |  |
+
+
+[[go to top]](#xmllogger)
+
+---
+### setOptions
+Set Options for logging.
+
+```php
+public XLogger::setOptions(int $iOptions) : void
+
+```
+Use any combination of:
+- XLogger::LOG_IP :      include IP-adress in log item
+- XLogger::LOG_BT :      include backtrace 'filename (line)' in log item
+- XLogger::LOG_USER :    include user in log item
+- XLogger::LOG_UA :      include user-agent in log item
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `iOptions` | **int** |  |
+
+
+[[go to top]](#xmllogger)
+
+---
+### setPath
+Set the path for the logfile.
+
+```php
+public XLogger::setPath(string $strPath) : void
+
+```
+Some placeholders can be used for date/month/year/week.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strPath` | **string** |  |
+
+
+**See Also:**
+- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+
+[[go to top]](#xmllogger)
+
+---
+### setUser
+Set the username.
+
+```php
+public XLogger::setUser(string $strUser) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strUser` | **string** |  |
+
+
+[[go to top]](#xmllogger)
+
+---
+

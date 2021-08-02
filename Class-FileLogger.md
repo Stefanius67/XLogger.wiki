@@ -1,0 +1,316 @@
+<a name="filelogger"></a>
+Full name:     **\SKien\XLogger\FileLogger**    
+Parent class:    **[\SKien\XLogger\XLogger](./Class-XLogger)**  
+
+---
+
+**PSR-3 compliant logger for Output to plain text file (.log, .csv, .txt)**
+
+Each log item is represented by one single line containing the fields
+separated by defined character.
+
+Dependent on the file extension following field separator is used:
+- `.log` :   TAB
+- `.csv` :   semicolon (;)
+- `.txt` :   colon (,)
+
+CR/LF in message are replaced with Space to keep one item in a single line.
+Field separator is replaced to keep the number of fields consistent.
+
+#### History
+- *2020-07-15*   initial version
+
+
+
+
+
+
+## Overview
+| Method | Description |
+|:---  |:---         |
+| [__construct](#__construct) |init filename, logging level and remote username (if set)|
+| [__destruct](#__destruct) |close file if already opened.|
+| [getFilename](#getfilename) |Get current filename (may be some placeholders are supplemented).|
+| [getFullpath](#getfullpath) |Get full path of the logfile.|
+| [log](#log) |Logs with an arbitrary level.|
+| [logLevel](#loglevel) |Check, if item for requested level should be logged.|
+| [reset](#reset) |close file if open, reopen and truncate existing file|
+| [setFilename](#setfilename) |Set the filename for the logfile.|
+| [setFullpath](#setfullpath) |Set the path and filename for the logfile.|
+| [setLogLevel](#setloglevel) |Set the level from witch items should be logged.|
+| [setOptions](#setoptions) |Set Options for logging.|
+| [setPath](#setpath) |Set the path for the logfile.|
+| [setUser](#setuser) |Set the username.|
+
+## Methods
+
+### __construct
+init filename, logging level and remote username (if set)
+
+```php
+public FileLogger::__construct(string $level = LogLevel::DEBUG)
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `level` | **string** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### __destruct
+close file if already opened.
+
+```php
+public FileLogger::__destruct()
+```
+
+
+
+
+[[go to top]](#filelogger)
+
+---
+### log
+Logs with an arbitrary level.
+
+```php
+public FileLogger::log(string $level, mixed $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `level` | **string** |  |
+| `message` | **mixed** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### reset
+close file if open, reopen and truncate existing file
+
+```php
+public FileLogger::reset() : void
+
+```
+
+
+
+
+[[go to top]](#filelogger)
+
+---
+
+
+## Inherited methods
+
+### getFilename
+Get current filename (may be some placeholders are supplemented).
+
+```php
+public XLogger::getFilename() : string
+
+```
+
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#filelogger)
+
+---
+### getFullpath
+Get full path of the logfile.
+
+```php
+public XLogger::getFullpath() : string
+
+```
+
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#filelogger)
+
+---
+### logLevel
+Check, if item for requested level should be logged.
+
+```php
+public XLogger::logLevel(string $level) : bool
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `level` | **string** |  |
+
+**Return Type:** *bool*
+
+
+
+[[go to top]](#filelogger)
+
+---
+### reset
+to be implemented in extending classes
+
+```php
+public XLogger::reset() : void
+
+```
+
+
+
+
+[[go to top]](#filelogger)
+
+---
+### setFilename
+Set the filename for the logfile.
+
+```php
+public XLogger::setFilename(string $strFilename) : void
+
+```
+Some placeholders can be used for date/month/year/week.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strFilename` | **string** |  |
+
+
+**See Also:**
+- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+
+[[go to top]](#filelogger)
+
+---
+### setFullpath
+Set the path and filename for the logfile.
+
+```php
+public XLogger::setFullpath(string $strFullpath) : void
+
+```
+Some placeholders can be used for date/month/year/week.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strFullpath` | **string** |  |
+
+
+**See Also:**
+- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+
+[[go to top]](#filelogger)
+
+---
+### setLogLevel
+Set the level from witch items should be logged.
+
+```php
+public XLogger::setLogLevel(string $strLogLevel) : void
+
+```
+All entries with a lower level than the specified are ignored.
+The relevance of the defined PSR-3 level from hight to low are:
+EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFO, DEBUG
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strLogLevel` | **string** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### setOptions
+Set Options for logging.
+
+```php
+public XLogger::setOptions(int $iOptions) : void
+
+```
+Use any combination of:
+- XLogger::LOG_IP :      include IP-adress in log item
+- XLogger::LOG_BT :      include backtrace 'filename (line)' in log item
+- XLogger::LOG_USER :    include user in log item
+- XLogger::LOG_UA :      include user-agent in log item
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `iOptions` | **int** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### setPath
+Set the path for the logfile.
+
+```php
+public XLogger::setPath(string $strPath) : void
+
+```
+Some placeholders can be used for date/month/year/week.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strPath` | **string** |  |
+
+
+**See Also:**
+- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+
+[[go to top]](#filelogger)
+
+---
+### setUser
+Set the username.
+
+```php
+public XLogger::setUser(string $strUser) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strUser` | **string** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+
