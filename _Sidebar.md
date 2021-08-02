@@ -1,0 +1,6 @@
+ * [Home](./Home)
+ * [PSR 3 logging in a PHP application](./PSR-3-logging-in-a-PHP-application)
+   * [Why Use PSR-3?](./PSR-3-logging-in-a-PHP-application#why-use-psr-3)
+   * [PSR-3 and the dependency inversion principle](./PSR-3-logging-in-a-PHP-application#psr-3-and-the-dependency-inversion-principle)
+   * [The PSR-3 LoggerInterface](./PSR-3-logging-in-a-PHP-application#the-psr-3-loggerinterface)
+   * [Example how to implement PSR-3 logging](./PSR-3-logging-in-a-PHP-application#example-how-to-implement-psr-3-logging)
