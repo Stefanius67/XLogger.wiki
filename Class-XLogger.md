@@ -1,5 +1,6 @@
 <a name="xlogger"></a>
 Full name:     **\SKien\XLogger\XLogger**    
+Parent class:    **[\Psr\Log\AbstractLogger](./Class-AbstractLogger)**  
 *This is an **abstract** class that cannot be instantiated directly*   
 
 ---
@@ -29,9 +30,16 @@ Class implements the PSR-3 LoggerInferface through AbstractLogger.
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |init filename, logging level and remote username (if set)|
+| [alert](#alert) |Action must be taken immediately.|
+| [critical](#critical) |Critical conditions.|
+| [debug](#debug) |Detailed debug information.|
+| [emergency](#emergency) |System is unusable.|
+| [error](#error) |Runtime errors that do not require immediate action but should typically be logged and monitored.|
 | [getFilename](#getfilename) |Get current filename (may be some placeholders are supplemented).|
 | [getFullpath](#getfullpath) |Get full path of the logfile.|
+| [info](#info) |Interesting events.|
 | [logLevel](#loglevel) |Check, if item for requested level should be logged.|
+| [notice](#notice) |Normal but significant events.|
 | [reset](#reset) |to be implemented in extending classes|
 | [setFilename](#setfilename) |Set the filename for the logfile.|
 | [setFullpath](#setfullpath) |Set the path and filename for the logfile.|
@@ -39,6 +47,7 @@ Class implements the PSR-3 LoggerInferface through AbstractLogger.
 | [setOptions](#setoptions) |Set Options for logging.|
 | [setPath](#setpath) |Set the path for the logfile.|
 | [setUser](#setuser) |Set the username.|
+| [warning](#warning) |Exceptional occurrences that are not errors.|
 
 ## Methods
 
@@ -254,6 +263,173 @@ public XLogger::setUser(string $strUser) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strUser` | **string** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+
+
+## Inherited methods
+
+### alert
+Action must be taken immediately.
+
+```php
+public AbstractLogger::alert(string $message, array $context = array()) : void
+
+```
+Example: Entire website down, database unavailable, etc. This should
+trigger the SMS alerts and wake you up.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### critical
+Critical conditions.
+
+```php
+public AbstractLogger::critical(string $message, array $context = array()) : void
+
+```
+Example: Application component unavailable, unexpected exception.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### debug
+Detailed debug information.
+
+```php
+public AbstractLogger::debug(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### emergency
+System is unusable.
+
+```php
+public AbstractLogger::emergency(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### error
+Runtime errors that do not require immediate action but should typically
+be logged and monitored.
+
+```php
+public AbstractLogger::error(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### info
+Interesting events.
+
+```php
+public AbstractLogger::info(string $message, array $context = array()) : void
+
+```
+Example: User logs in, SQL logs.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### notice
+Normal but significant events.
+
+```php
+public AbstractLogger::notice(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#xlogger)
+
+---
+### warning
+Exceptional occurrences that are not errors.
+
+```php
+public AbstractLogger::warning(string $message, array $context = array()) : void
+
+```
+Example: Use of deprecated APIs, poor use of an API, undesirable things
+that are not necessarily wrong.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
 
 
 [[go to top]](#xlogger)

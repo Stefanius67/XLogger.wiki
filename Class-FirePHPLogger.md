@@ -23,10 +23,17 @@ components into the browser console.
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of the FirePHP (anyway implemented to use as singleton...) Add own class, file and dir to the ignore list of FirePHP so correct filename(line) of logger-call in the FirePHP outputwindow is displayed|
+| [alert](#alert) |Action must be taken immediately.|
+| [critical](#critical) |Critical conditions.|
+| [debug](#debug) |Detailed debug information.|
+| [emergency](#emergency) |System is unusable.|
+| [error](#error) |Runtime errors that do not require immediate action but should typically be logged and monitored.|
 | [getFilename](#getfilename) |Get current filename (may be some placeholders are supplemented).|
 | [getFullpath](#getfullpath) |Get full path of the logfile.|
+| [info](#info) |Interesting events.|
 | [log](#log) |Logs with an arbitrary level.|
 | [logLevel](#loglevel) |Check, if item for requested level should be logged.|
+| [notice](#notice) |Normal but significant events.|
 | [reset](#reset) |to be implemented in extending classes|
 | [setFilename](#setfilename) |Set the filename for the logfile.|
 | [setFullpath](#setfullpath) |Set the path and filename for the logfile.|
@@ -34,6 +41,7 @@ components into the browser console.
 | [setOptions](#setoptions) |Set Options for logging.|
 | [setPath](#setpath) |Set the path for the logfile.|
 | [setUser](#setuser) |Set the username.|
+| [warning](#warning) |Exceptional occurrences that are not errors.|
 
 ## Methods
 
@@ -82,6 +90,108 @@ public FirePHPLogger::log(string $level, mixed $message, array $context = array(
 
 ## Inherited methods
 
+### alert
+Action must be taken immediately.
+
+```php
+public AbstractLogger::alert(string $message, array $context = array()) : void
+
+```
+Example: Entire website down, database unavailable, etc. This should
+trigger the SMS alerts and wake you up.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
+### critical
+Critical conditions.
+
+```php
+public AbstractLogger::critical(string $message, array $context = array()) : void
+
+```
+Example: Application component unavailable, unexpected exception.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
+### debug
+Detailed debug information.
+
+```php
+public AbstractLogger::debug(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
+### emergency
+System is unusable.
+
+```php
+public AbstractLogger::emergency(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
+### error
+Runtime errors that do not require immediate action but should typically
+be logged and monitored.
+
+```php
+public AbstractLogger::error(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
 ### getFilename
 Get current filename (may be some placeholders are supplemented).
 
@@ -116,6 +226,26 @@ public XLogger::getFullpath() : string
 [[go to top]](#firephplogger)
 
 ---
+### info
+Interesting events.
+
+```php
+public AbstractLogger::info(string $message, array $context = array()) : void
+
+```
+Example: User logs in, SQL logs.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
 ### logLevel
 Check, if item for requested level should be logged.
 
@@ -133,6 +263,26 @@ public XLogger::logLevel(string $level) : bool
 
 **Return Type:** *bool*
 
+
+
+[[go to top]](#firephplogger)
+
+---
+### notice
+Normal but significant events.
+
+```php
+public AbstractLogger::notice(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
 
 
 [[go to top]](#firephplogger)
@@ -276,6 +426,27 @@ public XLogger::setUser(string $strUser) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strUser` | **string** |  |
+
+
+[[go to top]](#firephplogger)
+
+---
+### warning
+Exceptional occurrences that are not errors.
+
+```php
+public AbstractLogger::warning(string $message, array $context = array()) : void
+
+```
+Example: Use of deprecated APIs, poor use of an API, undesirable things
+that are not necessarily wrong.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
 
 
 [[go to top]](#firephplogger)

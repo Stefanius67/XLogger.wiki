@@ -30,10 +30,17 @@ Field separator is replaced to keep the number of fields consistent.
 |:---  |:---         |
 | [__construct](#__construct) |init filename, logging level and remote username (if set)|
 | [__destruct](#__destruct) |close file if already opened.|
+| [alert](#alert) |Action must be taken immediately.|
+| [critical](#critical) |Critical conditions.|
+| [debug](#debug) |Detailed debug information.|
+| [emergency](#emergency) |System is unusable.|
+| [error](#error) |Runtime errors that do not require immediate action but should typically be logged and monitored.|
 | [getFilename](#getfilename) |Get current filename (may be some placeholders are supplemented).|
 | [getFullpath](#getfullpath) |Get full path of the logfile.|
+| [info](#info) |Interesting events.|
 | [log](#log) |Logs with an arbitrary level.|
 | [logLevel](#loglevel) |Check, if item for requested level should be logged.|
+| [notice](#notice) |Normal but significant events.|
 | [reset](#reset) |close file if open, reopen and truncate existing file|
 | [setFilename](#setfilename) |Set the filename for the logfile.|
 | [setFullpath](#setfullpath) |Set the path and filename for the logfile.|
@@ -41,6 +48,7 @@ Field separator is replaced to keep the number of fields consistent.
 | [setOptions](#setoptions) |Set Options for logging.|
 | [setPath](#setpath) |Set the path for the logfile.|
 | [setUser](#setuser) |Set the username.|
+| [warning](#warning) |Exceptional occurrences that are not errors.|
 
 ## Methods
 
@@ -114,6 +122,108 @@ public FileLogger::reset() : void
 
 ## Inherited methods
 
+### alert
+Action must be taken immediately.
+
+```php
+public AbstractLogger::alert(string $message, array $context = array()) : void
+
+```
+Example: Entire website down, database unavailable, etc. This should
+trigger the SMS alerts and wake you up.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### critical
+Critical conditions.
+
+```php
+public AbstractLogger::critical(string $message, array $context = array()) : void
+
+```
+Example: Application component unavailable, unexpected exception.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### debug
+Detailed debug information.
+
+```php
+public AbstractLogger::debug(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### emergency
+System is unusable.
+
+```php
+public AbstractLogger::emergency(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### error
+Runtime errors that do not require immediate action but should typically
+be logged and monitored.
+
+```php
+public AbstractLogger::error(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
 ### getFilename
 Get current filename (may be some placeholders are supplemented).
 
@@ -148,6 +258,26 @@ public XLogger::getFullpath() : string
 [[go to top]](#filelogger)
 
 ---
+### info
+Interesting events.
+
+```php
+public AbstractLogger::info(string $message, array $context = array()) : void
+
+```
+Example: User logs in, SQL logs.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
+
+
+[[go to top]](#filelogger)
+
+---
 ### logLevel
 Check, if item for requested level should be logged.
 
@@ -165,6 +295,26 @@ public XLogger::logLevel(string $level) : bool
 
 **Return Type:** *bool*
 
+
+
+[[go to top]](#filelogger)
+
+---
+### notice
+Normal but significant events.
+
+```php
+public AbstractLogger::notice(string $message, array $context = array()) : void
+
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
 
 
 [[go to top]](#filelogger)
@@ -308,6 +458,27 @@ public XLogger::setUser(string $strUser) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strUser` | **string** |  |
+
+
+[[go to top]](#filelogger)
+
+---
+### warning
+Exceptional occurrences that are not errors.
+
+```php
+public AbstractLogger::warning(string $message, array $context = array()) : void
+
+```
+Example: Use of deprecated APIs, poor use of an API, undesirable things
+that are not necessarily wrong.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `message` | **string** |  |
+| `context` | **array** |  |
 
 
 [[go to top]](#filelogger)
