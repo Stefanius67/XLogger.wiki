@@ -9,22 +9,19 @@ Parent class:    **[\SKien\XLogger\XLogger](./Class-XLogger)**
 This class creates XML file that can be transformed with given xsl into HTML
 #### Structure of the XML-File
 ```xml
-     <log>
-         <item>
-             <timestamp>2020-07-21 18:22:58</timestamp>
-             <user>SKien</user>
-             <caller>/packages/XLogger/XLogTest.php (62)</caller>
-             <level>ERROR</level>
-             <message>bad conditions :-(</message>
-         </item>
-         <item>
-             ...
-         </item>
-     </log>
+ <log>
+     <item>
+         <timestamp>2020-07-21 18:22:58</timestamp>
+         <user>SKien</user>
+         <caller>/packages/XLogger/XLogTest.php (62)</caller>
+         <level>ERROR</level>
+         <message>bad conditions :-(</message>
+     </item>
+     <item>
+         ...
+     </item>
+ </log>
 ```
-
-#### History
-- *2020-07-15*   initial version
 
 
 
@@ -422,15 +419,22 @@ Set the level from witch items should be logged.
 public XLogger::setLogLevel(string $strLogLevel) : void
 
 ```
-All entries with a lower level than the specified are ignored.
-The relevance of the defined PSR-3 level from hight to low are:
-EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFO, DEBUG
+All entries with a lower level than the specified are ignored. <br/>
+The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
+<li> EMERGENCY </li>
+<li> ALERT </li>
+<li> CRITICAL </li>
+<li> ERROR </li>
+<li> WARNING </li>
+<li> NOTICE </li>
+<li>INFO </li>
+<li> DEBUG </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** |  |
+| `strLogLevel` | **string** | the min. level to be logged |
 
 
 [[go to top]](#xmllogger)
@@ -443,17 +447,17 @@ Set Options for logging.
 public XLogger::setOptions(int $iOptions) : void
 
 ```
-Use any combination of:
-- XLogger::LOG_IP :      include IP-adress in log item
-- XLogger::LOG_BT :      include backtrace 'filename (line)' in log item
-- XLogger::LOG_USER :    include user in log item
-- XLogger::LOG_UA :      include user-agent in log item
+Use any combination of: <ul>
+<li> XLogger::LOG_IP :      include IP-adress in log item </li>
+<li> XLogger::LOG_BT :      include backtrace 'filename (line)' in log item </li>
+<li> XLogger::LOG_USER :    include user in log item </li>
+<li> XLogger::LOG_UA :      include user-agent in log item </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iOptions` | **int** |  |
+| `iOptions` | **int** | any combination (bitwise or, '&#124;') of the flags described |
 
 
 [[go to top]](#xmllogger)

@@ -17,9 +17,6 @@ Dependent on the file extension following field separator is used:
 CR/LF in message are replaced with Space to keep one item in a single line.
 Field separator is replaced to keep the number of fields consistent.
 
-#### History
-- *2020-07-15*   initial version
-
 
 
 
@@ -385,15 +382,22 @@ Set the level from witch items should be logged.
 public XLogger::setLogLevel(string $strLogLevel) : void
 
 ```
-All entries with a lower level than the specified are ignored.
-The relevance of the defined PSR-3 level from hight to low are:
-EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFO, DEBUG
+All entries with a lower level than the specified are ignored. <br/>
+The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
+<li> EMERGENCY </li>
+<li> ALERT </li>
+<li> CRITICAL </li>
+<li> ERROR </li>
+<li> WARNING </li>
+<li> NOTICE </li>
+<li>INFO </li>
+<li> DEBUG </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** |  |
+| `strLogLevel` | **string** | the min. level to be logged |
 
 
 [[go to top]](#filelogger)
@@ -406,17 +410,17 @@ Set Options for logging.
 public XLogger::setOptions(int $iOptions) : void
 
 ```
-Use any combination of:
-- XLogger::LOG_IP :      include IP-adress in log item
-- XLogger::LOG_BT :      include backtrace 'filename (line)' in log item
-- XLogger::LOG_USER :    include user in log item
-- XLogger::LOG_UA :      include user-agent in log item
+Use any combination of: <ul>
+<li> XLogger::LOG_IP :      include IP-adress in log item </li>
+<li> XLogger::LOG_BT :      include backtrace 'filename (line)' in log item </li>
+<li> XLogger::LOG_USER :    include user in log item </li>
+<li> XLogger::LOG_UA :      include user-agent in log item </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iOptions` | **int** |  |
+| `iOptions` | **int** | any combination (bitwise or, '&#124;') of the flags described |
 
 
 [[go to top]](#filelogger)

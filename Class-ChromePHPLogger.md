@@ -7,11 +7,7 @@ Parent class:    **[\SKien\XLogger\XLogger](./Class-XLogger)**
 **PSR-3 compliant logger for Output to the console of the Chrome browser.**
 
 This class does not use all of Chrome Logger capabilities, but can be used
-very flexibly due to the PSR-3 compatibility components into the browser console.
-
-#### History
-- *2020-07-15*   initial version
-- *2020-08-02*   output context key(s) as info only in case message does't include placeholder for
+very flexible due to the PSR-3 compatibility components into the browser console.
 
 
 
@@ -351,15 +347,22 @@ Set the level from witch items should be logged.
 public XLogger::setLogLevel(string $strLogLevel) : void
 
 ```
-All entries with a lower level than the specified are ignored.
-The relevance of the defined PSR-3 level from hight to low are:
-EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFO, DEBUG
+All entries with a lower level than the specified are ignored. <br/>
+The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
+<li> EMERGENCY </li>
+<li> ALERT </li>
+<li> CRITICAL </li>
+<li> ERROR </li>
+<li> WARNING </li>
+<li> NOTICE </li>
+<li>INFO </li>
+<li> DEBUG </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** |  |
+| `strLogLevel` | **string** | the min. level to be logged |
 
 
 [[go to top]](#chromephplogger)
@@ -372,17 +375,17 @@ Set Options for logging.
 public XLogger::setOptions(int $iOptions) : void
 
 ```
-Use any combination of:
-- XLogger::LOG_IP :      include IP-adress in log item
-- XLogger::LOG_BT :      include backtrace 'filename (line)' in log item
-- XLogger::LOG_USER :    include user in log item
-- XLogger::LOG_UA :      include user-agent in log item
+Use any combination of: <ul>
+<li> XLogger::LOG_IP :      include IP-adress in log item </li>
+<li> XLogger::LOG_BT :      include backtrace 'filename (line)' in log item </li>
+<li> XLogger::LOG_USER :    include user in log item </li>
+<li> XLogger::LOG_UA :      include user-agent in log item </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iOptions` | **int** |  |
+| `iOptions` | **int** | any combination (bitwise or, '&#124;') of the flags described |
 
 
 [[go to top]](#chromephplogger)
