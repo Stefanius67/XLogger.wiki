@@ -25,7 +25,7 @@ Field separator is replaced to keep the number of fields consistent.
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |init filename, logging level and remote username (if set)|
+| [__construct](#__construct) |Init logging level and remote username (if set).|
 | [__destruct](#__destruct) |close file if already opened.|
 | [alert](#alert) |Action must be taken immediately.|
 | [critical](#critical) |Critical conditions.|
@@ -50,7 +50,7 @@ Field separator is replaced to keep the number of fields consistent.
 ## Methods
 
 ### __construct
-init filename, logging level and remote username (if set)
+Init logging level and remote username (if set).
 
 ```php
 public FileLogger::__construct(string $level = LogLevel::DEBUG)
@@ -61,8 +61,11 @@ public FileLogger::__construct(string $level = LogLevel::DEBUG)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `level` | **string** |  |
+| `level` | **string** | the min. `LogLevel` to be logged |
 
+
+**See Also:**
+- [\SKien\XLogger\XLogger::setLogLevel()](Class-XLogger#setloglevel)
 
 [[go to top]](#filelogger)
 
@@ -397,7 +400,7 @@ The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** | the min. level to be logged |
+| `strLogLevel` | **string** | the min. `LogLevel` to be logged |
 
 
 [[go to top]](#filelogger)

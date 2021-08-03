@@ -18,7 +18,7 @@ components into the browser console.
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |Create instance of the FirePHP (anyway implemented to use as singleton...) Add own class, file and dir to the ignore list of FirePHP so correct filename(line) of logger-call in the FirePHP outputwindow is displayed|
+| [__construct](#__construct) |Init logging level and remote username (if set).|
 | [alert](#alert) |Action must be taken immediately.|
 | [critical](#critical) |Critical conditions.|
 | [debug](#debug) |Detailed debug information.|
@@ -42,9 +42,7 @@ components into the browser console.
 ## Methods
 
 ### __construct
-Create instance of the FirePHP (anyway implemented to use as singleton...)
-Add own class, file and dir to the ignore list of FirePHP
-so correct filename(line) of logger-call in the FirePHP outputwindow is displayed
+Init logging level and remote username (if set).
 
 ```php
 public FirePHPLogger::__construct(string $level = LogLevel::DEBUG)
@@ -55,8 +53,11 @@ public FirePHPLogger::__construct(string $level = LogLevel::DEBUG)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `level` | **string** |  |
+| `level` | **string** | the min. `LogLevel` to be logged |
 
+
+**See Also:**
+- [\SKien\XLogger\XLogger::setLogLevel()](Class-XLogger#setloglevel)
 
 [[go to top]](#firephplogger)
 
@@ -364,7 +365,7 @@ The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** | the min. level to be logged |
+| `strLogLevel` | **string** | the min. `LogLevel` to be logged |
 
 
 [[go to top]](#firephplogger)

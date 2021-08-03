@@ -17,7 +17,7 @@ very flexible due to the PSR-3 compatibility components into the browser console
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |Set backtrace level to 'ignore' last calls inside logger class when displaying filename/line of the log call.|
+| [__construct](#__construct) |Init logging level and remote username (if set).|
 | [alert](#alert) |Action must be taken immediately.|
 | [critical](#critical) |Critical conditions.|
 | [debug](#debug) |Detailed debug information.|
@@ -41,8 +41,7 @@ very flexible due to the PSR-3 compatibility components into the browser console
 ## Methods
 
 ### __construct
-Set backtrace level to 'ignore' last calls inside logger class when
-displaying filename/line of the log call.
+Init logging level and remote username (if set).
 
 ```php
 public ChromePHPLogger::__construct(string $level = LogLevel::DEBUG)
@@ -53,8 +52,11 @@ public ChromePHPLogger::__construct(string $level = LogLevel::DEBUG)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `level` | **string** |  |
+| `level` | **string** | the min. `LogLevel` to be logged |
 
+
+**See Also:**
+- [\SKien\XLogger\XLogger::setLogLevel()](Class-XLogger#setloglevel)
 
 [[go to top]](#chromephplogger)
 
@@ -362,7 +364,7 @@ The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** | the min. level to be logged |
+| `strLogLevel` | **string** | the min. `LogLevel` to be logged |
 
 
 [[go to top]](#chromephplogger)

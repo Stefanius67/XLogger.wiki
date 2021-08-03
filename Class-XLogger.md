@@ -26,7 +26,7 @@ Class implements the PSR-3 LoggerInferface through AbstractLogger.
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |init filename, logging level and remote username (if set)|
+| [__construct](#__construct) |Init logging level and remote username (if set).|
 | [alert](#alert) |Action must be taken immediately.|
 | [critical](#critical) |Critical conditions.|
 | [debug](#debug) |Detailed debug information.|
@@ -49,7 +49,7 @@ Class implements the PSR-3 LoggerInferface through AbstractLogger.
 ## Methods
 
 ### __construct
-init filename, logging level and remote username (if set)
+Init logging level and remote username (if set).
 
 ```php
 public XLogger::__construct(string $level = LogLevel::DEBUG)
@@ -60,8 +60,11 @@ public XLogger::__construct(string $level = LogLevel::DEBUG)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `level` | **string** |  |
+| `level` | **string** | the min. `LogLevel` to be logged |
 
+
+**See Also:**
+- [\SKien\XLogger\XLogger::setLogLevel()](Class-XLogger#setloglevel)
 
 [[go to top]](#xlogger)
 
@@ -202,7 +205,7 @@ The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** | the min. level to be logged |
+| `strLogLevel` | **string** | the min. `LogLevel` to be logged |
 
 
 [[go to top]](#xlogger)

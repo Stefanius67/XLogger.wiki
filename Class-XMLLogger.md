@@ -31,7 +31,7 @@ This class creates XML file that can be transformed with given xsl into HTML
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |Create instance of the logger|
+| [__construct](#__construct) |Init logging level and remote username (if set).|
 | [addChildToDoc](#addchildtodoc) |create new DOMNode and append it to given parent|
 | [alert](#alert) |Action must be taken immediately.|
 | [critical](#critical) |Critical conditions.|
@@ -57,7 +57,7 @@ This class creates XML file that can be transformed with given xsl into HTML
 ## Methods
 
 ### __construct
-Create instance of the logger
+Init logging level and remote username (if set).
 
 ```php
 public XMLLogger::__construct(string $level = LogLevel::DEBUG)
@@ -68,8 +68,11 @@ public XMLLogger::__construct(string $level = LogLevel::DEBUG)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `level` | **string** |  |
+| `level` | **string** | the min. `LogLevel` to be logged |
 
+
+**See Also:**
+- [\SKien\XLogger\XLogger::setLogLevel()](Class-XLogger#setloglevel)
 
 [[go to top]](#xmllogger)
 
@@ -434,7 +437,7 @@ The relevance of the defined PSR-3 level from hight to low are: <br/><ul>
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strLogLevel` | **string** | the min. level to be logged |
+| `strLogLevel` | **string** | the min. `LogLevel` to be logged |
 
 
 [[go to top]](#xmllogger)
