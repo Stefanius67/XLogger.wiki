@@ -2,9 +2,12 @@
 
 1. Create the logger that generates your preferred output.
 2. Set the output file with proper extension.  
-   For loggers, that creates an output file, you have to specify the full path and the appropriate extension.
+   For loggers, that creates an output file, you have to specify the filename or full path and the appropriate extension.
+   In order to be able to assign logfiles chronologically and / or to a user, it is possible to use placeholders in the 
+   file name or path, which are replaced accordingly before the file is created.  
+   See [XLogger::setFullpath](./Class-XLogger#setfullpath) for available placeholders.
 3. Set the level for which you want to log.  
-   See [XLogger::setLogLevel](./Class-XLogger#setloglevel) to see, how XLogger treats the log-level
+   Look at [XLogger::setLogLevel](./Class-XLogger#setloglevel) to see, how XLogger treats the log-level
 4. Set further option, what you want to log.  
    See [XLogger::setOptions](./Class-XLogger#setoptions) for the options supported by the XLogger.
 5. Set the name of the user, if you want it to be logged.  
@@ -21,7 +24,7 @@
   $logger = new ChromePHPLogger();
 
   // 2. Set output file with proper extension (if needed...)
-  $logger->setFullpath('mylog.xxx');
+  $logger->setFullpath('mylog_{date}.xxx');
 
   // 3. Set the level for which you want to log ()
   $logger->setLogLevel(LogLevel::EMERGENCY);
