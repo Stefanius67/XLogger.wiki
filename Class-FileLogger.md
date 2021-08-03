@@ -344,7 +344,8 @@ Following placeholders are supported:  <br/><ul>
 
 > Note: <br/>
 > If you use the placeholder for the user name, this have to be set BEFORE the call of
-  this method. The username is filtered to A-Z, a-z, 0-9, '_' and '-'!
+  this method. In the username, all characters except A-Z, a-z, 0-9, '_' and '-' are
+  filtered out (to always get a valid file name)!
 
 **Parameters:**
 
