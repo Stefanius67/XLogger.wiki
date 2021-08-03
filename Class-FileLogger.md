@@ -336,11 +336,11 @@ In order to be able to assign logfiles chronologically and / or to a user, it is
 possible to use placeholders in the file name or path, which are replaced accordingly
 before the file is created.
 Following placeholders are supported:  <br/><ul>
-<li>` {date} ` : will be replaced by current date (Format 'YYYY-MM-DD') </li>
-<li>` {month}` : will be replaced by current month (Format 'YYYY-MM') </li>
-<li>` {year} ` : will be replaced by current year (Format 'YYYY') </li>
-<li>` {week} ` : will be replaced by current ISO-8601 week (Format 'YYYY_WW') </li>
-<li>` {name} ` : will be replaced by the username </li></ul>
+<li> {date}   : will be replaced by current date (Format 'YYYY-MM-DD') </li>
+<li> {month} : will be replaced by current month (Format 'YYYY-MM') </li>
+<li> {year}   : will be replaced by current year (Format 'YYYY') </li>
+<li> {week}   : will be replaced by current ISO-8601 week (Format 'YYYY_WW') </li>
+<li> {name}   : will be replaced by the username </li></ul>
 
 > Note: <br/>
 > If you use the placeholder for the user name, this have to be set BEFORE the call of
