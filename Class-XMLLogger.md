@@ -6,7 +6,8 @@ Parent class:    **[\SKien\XLogger\XLogger](./Class-XLogger)**
 
 **PSR-3 compliant logger for Output to XML file.**
 
-This class creates XML file that can be transformed with given xsl into HTML
+This class creates a XML file that can be transformed with given xsl into HTML
+
 #### Structure of the XML-File
 ```xml
  <log>
@@ -42,7 +43,6 @@ This class creates XML file that can be transformed with given xsl into HTML
 | [getFullpath](#getfullpath) |Get full path of the logfile.|
 | [info](#info) |Interesting events.|
 | [log](#log) |Logs with an arbitrary level.|
-| [logLevel](#loglevel) |Check, if item for requested level should be logged.|
 | [notice](#notice) |Normal but significant events.|
 | [reset](#reset) |we just create new XML document|
 | [setFilename](#setfilename) |Set the filename for the logfile.|
@@ -51,7 +51,7 @@ This class creates XML file that can be transformed with given xsl into HTML
 | [setOptions](#setoptions) |Set Options for logging.|
 | [setPath](#setpath) |Set the path for the logfile.|
 | [setUser](#setuser) |Set the username.|
-| [setXSLFile](#setxslfile) |Set XSL file to transform the log to HTML|
+| [setXSLFile](#setxslfile) |Set XSL file to transform the log to HTML.|
 | [warning](#warning) |Exceptional occurrences that are not errors.|
 
 ## Methods
@@ -137,13 +137,16 @@ public XMLLogger::reset() : void
 
 ---
 ### setXSLFile
-Set XSL file to transform the log to HTML
+Set XSL file to transform the log to HTML.
 
 ```php
 public XMLLogger::setXSLFile(string $strXSLFilen) : void
 
 ```
-
+The specified XSL must be: <ul>
+<li> located in the same directory as the log file </li>
+<li> contain relative path to the log file </li>
+<li> contain absolute path </li></ul>
 
 **Parameters:**
 
@@ -275,6 +278,9 @@ public XLogger::getFilename() : string
 
 
 
+**See Also:**
+- [\SKien\XLogger\XLogger::setFullpath()](Class-XLogger#setfullpath)
+
 [[go to top]](#xmllogger)
 
 ---
@@ -291,6 +297,9 @@ public XLogger::getFullpath() : string
 **Return Type:** *string*
 
 
+
+**See Also:**
+- [\SKien\XLogger\XLogger::setFullpath()](Class-XLogger#setfullpath)
 
 [[go to top]](#xmllogger)
 
@@ -310,28 +319,6 @@ Example: User logs in, SQL logs.
 |-----------|------|-------------|
 | `message` | **string** |  |
 | `context` | **array** |  |
-
-
-[[go to top]](#xmllogger)
-
----
-### logLevel
-Check, if item for requested level should be logged.
-
-```php
-public XLogger::logLevel(string $level) : bool
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `level` | **string** |  |
-
-**Return Type:** *bool*
-
 
 
 [[go to top]](#xmllogger)
@@ -357,20 +344,6 @@ public AbstractLogger::notice(string $message, array $context = array()) : void
 [[go to top]](#xmllogger)
 
 ---
-### reset
-to be implemented in extending classes
-
-```php
-public XLogger::reset() : void
-
-```
-
-
-
-
-[[go to top]](#xmllogger)
-
----
 ### setFilename
 Set the filename for the logfile.
 
@@ -388,7 +361,7 @@ Some placeholders can be used for date/month/year/week.
 
 
 **See Also:**
-- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+- [\SKien\XLogger\XLogger::setFullpath()](Class-XLogger#setfullpath)
 
 [[go to top]](#xmllogger)
 
@@ -400,7 +373,19 @@ Set the path and filename for the logfile.
 public XLogger::setFullpath(string $strFullpath) : void
 
 ```
-Some placeholders can be used for date/month/year/week.
+In order to be able to assign logfiles chronologically and / or to a user, it is
+possible to use placeholders in the file name or path, which are replaced accordingly
+before the file is created.
+Following placeholders are supported:  <br/><ul>
+<li>` {date} ` : will be replaced by current date (Format 'YYYY-MM-DD') </li>
+<li>` {month}` : will be replaced by current month (Format 'YYYY-MM') </li>
+<li>` {year} ` : will be replaced by current year (Format 'YYYY') </li>
+<li>` {week} ` : will be replaced by current ISO-8601 week (Format 'YYYY_WW') </li>
+<li>` {name} ` : will be replaced by the username </li></ul>
+
+> Note: <br/>
+> If you use the placeholder for the user name, this have to be set BEFORE the call of
+  this method. The username is filtered to A-Z, a-z, 0-9, '_' and '-'!
 
 **Parameters:**
 
@@ -408,9 +393,6 @@ Some placeholders can be used for date/month/year/week.
 |-----------|------|-------------|
 | `strFullpath` | **string** |  |
 
-
-**See Also:**
-- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
 
 [[go to top]](#xmllogger)
 
@@ -483,7 +465,7 @@ Some placeholders can be used for date/month/year/week.
 
 
 **See Also:**
-- [\SKien\XLogger\XLogger::replacePathPlaceholder()](Class-XLogger#replacepathplaceholder)
+- [\SKien\XLogger\XLogger::setFullpath()](Class-XLogger#setfullpath)
 
 [[go to top]](#xmllogger)
 
