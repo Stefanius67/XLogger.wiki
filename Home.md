@@ -13,14 +13,14 @@ For logging to the browser console one of the following Add-Ons have to be insta
 - FirePHP
 - Chrome Logger
  
-## Usage
+## Examples
 The use of the available logger classes and the integration of the PSR-3 interfaces / treats can be seen in the examples ***XLogTest.php*** and ***TestClass.php***.
 For XML-HTML Transformation of the XML-Format use Example XSL-Template ***XMLLogger.XSL***
 
-### FirePHP Add-On
+## FirePHP Add-On
 Can be found on [www.firephp.org](http://www.firephp.org)
 
-### Chrome Logger Add-On
+## Chrome Logger Add-On
 For Google Chrome can be found on
 [chrome.google.com](https://chrome.google.com/webstore/detail/chrome-logger/noaneddfkdjfnfdakjjmocngnfkfehhd)  
 
